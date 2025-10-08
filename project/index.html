@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stronghold Tech Security - Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo-section">
+        <div class="logo-placeholder">ST</div>
+        <h1 class="company-name">Stronghold Tech Security</h1>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="employees">Employees</button>
+        <button class="nav-btn" data-section="departments">Departments</button>
+        <button class="nav-btn" data-section="services">Services</button>
+        <button class="nav-btn" data-section="purchase-orders">Purchase Orders</button>
+        <button class="nav-btn" data-section="code-display">Code Display</button>
+      </nav>
+      <button class="mobile-menu-toggle">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav">
+    <button class="mobile-nav-btn active" data-section="dashboard">Dashboard</button>
+    <button class="mobile-nav-btn" data-section="employees">Employees</button>
+    <button class="mobile-nav-btn" data-section="departments">Departments</button>
+    <button class="mobile-nav-btn" data-section="services">Services</button>
+    <button class="mobile-nav-btn" data-section="purchase-orders">Purchase Orders</button>
+    <button class="mobile-nav-btn" data-section="code-display">Code Display</button>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section active">
+      <h2 class="section-title">Dashboard Overview</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-content">
+            <p class="stat-label">Total Employees</p>
+            <h3 class="stat-number" id="total-employees">0</h3>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-content">
+            <p class="stat-label">Total Departments</p>
+            <h3 class="stat-number" id="total-departments">0</h3>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-content">
+            <p class="stat-label">Total Services</p>
+            <h3 class="stat-number" id="total-services">0</h3>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-content">
+            <p class="stat-label">Purchase Orders</p>
+            <h3 class="stat-number" id="total-orders">0</h3>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-footer">
+        <img src="https://www.dropbox.com/scl/fi/xvg5cjzwm7cf6kyi31m4e/ChatGPT-Image-Oct-7-2025-09_09_29-PM.png?rlkey=3xhroixphsl43iq6rtyll1vvq&st=zo3nfmlx&raw=1" alt="Stronghold Tech Security Company Information" class="footer-image">
+      </div>
+    </section>
+
+    <!-- Employees Section -->
+    <section id="employees" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Employee Management</h2>
+        <button class="btn btn-primary" id="show-employee-form">Add Employee</button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" id="employee-search" class="search-input" placeholder="Search employees by name, department, position...">
+      </div>
+
+      <!-- Add Employee Form -->
+      <div class="card form-card" id="employee-form-card" style="display: none;">
+        <h3 class="card-title">Add New Employee</h3>
+        <form id="employee-form" class="form">
+          <input type="hidden" id="employee-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="employee-name">Name</label>
+              <input type="text" id="employee-name" required>
+            </div>
+            <div class="form-group">
+              <label for="employee-department">Department</label>
+              <input type="text" id="employee-department" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="employee-position">Position</label>
+              <input type="text" id="employee-position" required>
+            </div>
+            <div class="form-group">
+              <label for="employee-contact">Contact Number</label>
+              <input type="tel" id="employee-contact" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="employee-schedule">Work Schedule</label>
+            <input type="text" id="employee-schedule" placeholder="e.g., Mon-Fri 9AM-5PM" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Employee</button>
+            <button type="button" class="btn btn-secondary" id="cancel-employee-edit" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Employees List -->
+      <div class="card">
+        <h3 class="card-title">All Employees</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Contact</th>
+                <th>Schedule</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employees-table-body">
+              <tr>
+                <td colspan="6" class="empty-state">No employees found. Add one to get started.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Department Management</h2>
+        <button class="btn btn-primary" id="show-department-form">Add Department</button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" id="department-search" class="search-input" placeholder="Search departments by name or description...">
+      </div>
+
+      <!-- Add Department Form -->
+      <div class="card form-card" id="department-form-card" style="display: none;">
+        <h3 class="card-title">Add New Department</h3>
+        <form id="department-form" class="form">
+          <input type="hidden" id="department-id">
+          <div class="form-group">
+            <label for="department-name">Department Name</label>
+            <input type="text" id="department-name" required>
+          </div>
+          <div class="form-group">
+            <label for="department-description">Description</label>
+            <textarea id="department-description" rows="4" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Department</button>
+            <button type="button" class="btn btn-secondary" id="cancel-department-edit" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Departments List -->
+      <div class="card">
+        <h3 class="card-title">All Departments</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="departments-table-body">
+              <tr>
+                <td colspan="3" class="empty-state">No departments found. Add one to get started.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Services Management</h2>
+        <button class="btn btn-primary" id="show-service-form">Add Service</button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" id="service-search" class="search-input" placeholder="Search services by client, type, or status...">
+      </div>
+
+      <!-- Add Service Form -->
+      <div class="card form-card" id="service-form-card" style="display: none;">
+        <h3 class="card-title">Add New Service</h3>
+        <form id="service-form" class="form">
+          <input type="hidden" id="service-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="service-client">Client Name</label>
+              <input type="text" id="service-client" required>
+            </div>
+            <div class="form-group">
+              <label for="service-type">Service Type</label>
+              <select id="service-type" required>
+                <option value="">Select service type</option>
+                <option value="CCTV Footage">CCTV Footage</option>
+                <option value="Security Guarding">Security Guarding</option>
+                <option value="Patrol">Patrol</option>
+                <option value="Alarm System">Alarm System</option>
+                <option value="Access Control">Access Control</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="service-date">Date</label>
+              <input type="date" id="service-date" required>
+            </div>
+            <div class="form-group">
+              <label for="service-status">Status</label>
+              <select id="service-status" required>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Service</button>
+            <button type="button" class="btn btn-secondary" id="cancel-service-edit" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Services List -->
+      <div class="card">
+        <h3 class="card-title">All Services</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Client Name</th>
+                <th>Service Type</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="services-table-body">
+              <tr>
+                <td colspan="5" class="empty-state">No services found. Add one to get started.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purchase Orders Section -->
+    <section id="purchase-orders" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Purchase Orders Management</h2>
+        <button class="btn btn-primary" id="show-order-form">Add Purchase Order</button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" id="order-search" class="search-input" placeholder="Search orders by item, supplier...">
+      </div>
+
+      <!-- Add Purchase Order Form -->
+      <div class="card form-card" id="order-form-card" style="display: none;">
+        <h3 class="card-title">Add New Purchase Order</h3>
+        <form id="order-form" class="form">
+          <input type="hidden" id="order-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="order-item">Item Name</label>
+              <input type="text" id="order-item" required>
+            </div>
+            <div class="form-group">
+              <label for="order-supplier">Supplier</label>
+              <input type="text" id="order-supplier" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="order-amount">Amount</label>
+              <input type="number" id="order-amount" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="form-group">
+              <label for="order-date">Date</label>
+              <input type="date" id="order-date" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Purchase Order</button>
+            <button type="button" class="btn btn-secondary" id="cancel-order-edit" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Purchase Orders List -->
+      <div class="card">
+        <h3 class="card-title">All Purchase Orders</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Supplier</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr>
+                <td colspan="5" class="empty-state">No purchase orders found. Add one to get started.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Display Section -->
+    <section id="code-display" class="section">
+      <h2 class="section-title">System Logs / Code Output</h2>
+      <div class="card">
+        <div class="code-display-container">
+          <div class="code-header">
+            <span class="code-title">Firebase Operations Log</span>
+            <button class="btn btn-small" id="clear-logs">Clear Logs</button>
+          </div>
+          <div class="code-output" id="code-output">
+            <div class="log-entry system">System initialized. Waiting for database operations...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
